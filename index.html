@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wida Rahayu | Portofolio Pribadi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            300: '#fda4af',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                            800: '#9f1239',
+                            900: '#881337',
+                            950: '#4c0519',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.85);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #e11d48 0%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Language visibility rules */
+        html[lang="id"] .lang-en {
+            display: none !important;
+        }
+        html[lang="en"] .lang-id {
+            display: none !important;
+        }
+        /* Floating background blobs animations */
+        @keyframes float-blob {
+            0% {
+                transform: translate(0px, 0px) scale(1);
+            }
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+            66% {
+                transform: translate(-20px, 20px) scale(0.95);
+            }
+            100% {
+                transform: translate(0px, 0px) scale(1);
+            }
+        }
+        .animate-blob-slow {
+            animation: float-blob 22s infinite ease-in-out;
+        }
+        .animate-blob-slow-reverse {
+            animation: float-blob 28s infinite ease-in-out reverse;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-sans antialiased transition-colors duration-300">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-card border-b border-slate-200 dark:border-slate-800 transition-all duration-300" id="navbar">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Brand -->
+                <a href="#hero" class="flex items-center space-x-2 text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                    <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-sm font-extrabold shadow-md shadow-emerald-500/20">WR</span>
+                    <span>Wida <span class="text-emerald-600 dark:text-emerald-400">Rahayu</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-6 text-sm font-medium">
+                    <a href="#about" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+                        <span class="lang-id">Tentang Saya</span>
+                        <span class="lang-en">About Me</span>
+                    </a>
+                    <a href="#skills" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+                        <span class="lang-id">Keahlian</span>
+                        <span class="lang-en">Skills</span>
+                    </a>
+                    <a href="#experience" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+                        <span class="lang-id">Pengalaman</span>
+                        <span class="lang-en">Experience</span>
+                    </a>
+                    <a href="#education" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+                        <span class="lang-id">Pendidikan</span>
+                        <span class="lang-en">Education</span>
+                    </a>
+                    <a href="#projects" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+                        <span class="lang-id">Proyek</span>
+                        <span class="lang-en">Projects</span>
+                    </a>
+                    <a href="#contact" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+                        <span class="lang-id">Kontak</span>
+                        <span class="lang-en">Contact</span>
+                    </a>
+                </div>
+
+                <!-- Right Actions (Dark Mode Toggle, Lang Switcher & CTA) -->
+                <div class="flex items-center space-x-3">
+                    <button id="themeToggle" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all" data-title-id="Ubah Mode Warna" data-title-en="Toggle Color Mode" title="Ubah Mode Warna">
+                        <i class="fa-solid fa-moon dark:hidden text-lg"></i>
+                        <i class="fa-solid fa-sun hidden dark:inline text-lg text-amber-400"></i>
+                    </button>
+
+                    <!-- Language Selector Button -->
+                    <button id="langToggle" class="p-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all text-xs font-bold flex items-center space-x-1" data-title-id="Ubah Bahasa" data-title-en="Change Language" title="Ubah Bahasa">
+                        <i class="fa-solid fa-globe text-sm"></i>
+                        <span id="langLabel">ID</span>
+                    </button>
+
+                    <a href="#contact" class="hidden sm:inline-flex items-center px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-md shadow-emerald-600/20 transition-all hover:scale-105 active:scale-95">
+                        <i class="fa-regular fa-paper-plane mr-2"></i>
+                        <span class="lang-id">Hubungi</span>
+                        <span class="lang-en">Contact</span>
+                    </a>
+
+                    <!-- Mobile Hamburger Button -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <i class="fa-solid fa-bars text-xl" id="menuIcon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg px-4 pt-3 pb-6 space-y-3">
+            <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">
+                <span class="lang-id">Tentang Saya</span>
+                <span class="lang-en">About Me</span>
+            </a>
+            <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">
+                <span class="lang-id">Keahlian</span>
+                <span class="lang-en">Skills</span>
+            </a>
+            <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">
+                <span class="lang-id">Pengalaman Organisasi</span>
+                <span class="lang-en">Organizational Experience</span>
+            </a>
+            <a href="#education" class="mobile-nav-link block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">
+                <span class="lang-id">Riwayat Pendidikan</span>
+                <span class="lang-en">Education History</span>
+            </a>
+            <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">
+                <span class="lang-id">Proyek & Kegiatan</span>
+                <span class="lang-en">Projects & Activities</span>
+            </a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">
+                <span class="lang-id">Kontak Saya</span>
+                <span class="lang-en">Contact Me</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden relative">
+        <!-- Decorative background blobs with light movement animations -->
+        <div class="absolute top-1/4 left-10 w-72 h-72 bg-rose-400/10 rounded-full blur-3xl pointer-events-none animate-blob-slow"></div>
+        <div class="absolute bottom-10 right-10 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none animate-blob-slow-reverse"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Left / Bio Intro -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-semibold tracking-wide border border-emerald-200 dark:border-emerald-800/50">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span class="lang-id">Mahasiswa Semester 6 Sistem Informasi</span>
+                        <span class="lang-en">6th Semester Information Systems Student</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+                        <span class="lang-id">Halo, Saya</span>
+                        <span class="lang-en">Hello, I'm</span>
+                        <br class="hidden sm:inline">
+                        <span class="gradient-text">Wida Rahayu</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        <span class="lang-id">Mahasiswa di Institut Teknologi Garut yang berdedikasi, senang belajar hal baru, dan berorientasi pada pengembangan diri melalui kepemimpinan, komunikasi, serta kolaborasi tim.</span>
+                        <span class="lang-en">A dedicated Information Systems student at Institut Teknologi Garut, passionate about learning new things, and self-development oriented through leadership, communication, and team collaboration.</span>
+                    </p>
+
+                    <!-- Fast Contact Stats (Campus removed, simplified layout) -->
+                    <div class="pt-2 grid grid-cols-2 gap-3 max-w-md mx-auto lg:mx-0 text-left">
+                        <div class="p-3 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Status</p>
+                            <p class="text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                                <span class="lang-id">Aktif Mencari Peluang</span>
+                                <span class="lang-en">Actively Seeking Opportunities</span>
+                            </p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <p class="text-xs text-slate-500 dark:text-slate-400">
+                                <span class="lang-id">Lokasi</span>
+                                <span class="lang-en">Location</span>
+                            </p>
+                            <p class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">
+                                <span class="lang-id">Garut, Jawa Barat</span>
+                                <span class="lang-en">Garut, West Java</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- CTA Action Buttons -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                        <a href="https://wa.me/6282129389311?text=Halo%20Wida%20Rahayu,%20saya%20tertarik%20untuk%20berdiskusi%20dengan%20Anda." target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-lg shadow-emerald-600/30 transition-all hover:-translate-y-0.5 active:translate-y-0 flex items-center space-x-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span class="lang-id">Hubungi via WhatsApp</span>
+                            <span class="lang-en">Contact via WhatsApp</span>
+                        </a>
+
+                        <a href="#contact" class="px-6 py-3.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-sm shadow-sm transition-all hover:-translate-y-0.5">
+                            <i class="fa-regular fa-envelope mr-2"></i>
+                            <span class="lang-id">Info Kontak</span>
+                            <span class="lang-en">Contact Info</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Right / Photo Frame -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative group max-w-xs sm:max-w-sm w-full">
+                        <!-- Decorative Frame Gradient Background -->
+                        <div class="absolute -inset-1.5 bg-gradient-to-r from-rose-500 to-purple-600 rounded-3xl blur opacity-30 group-hover:opacity-75 transition duration-500"></div>
+                        
+                        <!-- Photo Wrapper -->
+                        <div class="relative rounded-3xl overflow-hidden bg-white dark:bg-slate-800 p-2 shadow-2xl border border-slate-200 dark:border-slate-700">
+                            <!-- Image with Fallback handling -->
+                            <img src="wida.png" 
+                                 alt="Wida Rahayu Foto Profil" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/600x750/e11d48/ffffff?text=Wida+Rahayu';" 
+                                 class="w-full h-[380px] sm:h-[420px] object-cover object-center rounded-2xl transform group-hover:scale-[1.02] transition duration-500">
+                            
+                            <!-- Floating Badge -->
+                            <div class="absolute bottom-5 left-5 right-5 glass-card p-3 rounded-2xl border border-white/40 dark:border-slate-700/50 shadow-lg flex items-center space-x-3">
+                                <div class="p-2 rounded-xl bg-emerald-500 text-white flex-shrink-0">
+                                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-800 dark:text-white">Institut Teknologi Garut</h4>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                                        <span class="lang-id">S1 Sistem Informasi - Semester 6</span>
+                                        <span class="lang-en">B.S. Information Systems - 6th Semester</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 md:py-24 bg-white dark:bg-slate-800/40 border-y border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">
+                    <span class="lang-id">Tentang Saya</span>
+                    <span class="lang-en">About Me</span>
+                </h2>
+                <p class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                    <span class="lang-id">Dedikasi, Konsistensi, & Semangat Bertumbuh</span>
+                    <span class="lang-en">Dedication, Consistency, & Growth Mindset</span>
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Quotation / Summary Card -->
+                <div class="lg:col-span-8 bg-slate-50 dark:bg-slate-800 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm relative">
+                    <i class="fa-solid fa-quote-left text-4xl text-emerald-500/20 absolute top-6 left-6"></i>
+                    
+                    <p class="text-slate-700 dark:text-slate-200 text-base sm:text-lg leading-relaxed relative z-10 font-normal pt-4">
+                        <span class="lang-id">Saya <strong class="text-slate-900 dark:text-white font-semibold">Wida Rahayu</strong>, mahasiswa semester 6 di Institut Teknologi Garut. Saya adalah pribadi yang senang belajar dan terus mengembangkan diri melalui pengalaman serta tantangan baru.</span>
+                        <span class="lang-en">I am <strong class="text-slate-900 dark:text-white font-semibold">Wida Rahayu</strong>, a 6th-semester student at Institut Teknologi Garut. I am a lifelong learner who continuously develops myself through experiences and new challenges.</span>
+                    </p>
+                    
+                    <p class="text-slate-700 dark:text-slate-200 text-base sm:text-lg leading-relaxed relative z-10 font-normal mt-4">
+                        <span class="lang-id">Saya percaya bahwa kerja keras, konsistensi, dan kemauan untuk terus bertumbuh menjadi kunci dalam meraih tujuan. Dengan semangat dan sikap positif, saya ingin terus memberikan manfaat, menginspirasi lingkungan sekitar, serta menjadi pribadi yang lebih baik dari hari ke hari.</span>
+                        <span class="lang-en">I believe that hard work, consistency, and a willingness to grow are key to achieving goals. With enthusiasm and a positive attitude, I aim to create value, inspire my surroundings, and become a better version of myself every day.</span>
+                    </p>
+
+                    <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-300 flex items-center justify-center font-bold">
+                                WR
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-900 dark:text-white">Wida Rahayu</h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">
+                                    <span class="lang-id">Garut, Jawa Barat, Indonesia</span>
+                                    <span class="lang-en">Garut, West Java, Indonesia</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Strengths Column -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex items-start space-x-4">
+                        <div class="p-3 rounded-xl bg-amber-500/10 text-amber-500 flex-shrink-0">
+                            <i class="fa-solid fa-lightbulb text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white">
+                                <span class="lang-id">Kreatif & Inovatif</span>
+                                <span class="lang-en">Creative & Innovative</span>
+                            </h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                <span class="lang-id">Suka menemukan ide baru dan cara penyelesaian tugas secara efisien.</span>
+                                <span class="lang-en">Passionate about finding new ideas and efficient ways to complete tasks.</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex items-start space-x-4">
+                        <div class="p-3 rounded-xl bg-emerald-500/10 text-emerald-500 flex-shrink-0">
+                            <i class="fa-solid fa-shield-halved text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white">
+                                <span class="lang-id">Disiplin & Tanggung Jawab</span>
+                                <span class="lang-en">Discipline & Responsibility</span>
+                            </h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                <span class="lang-id">Memiliki komitmen tinggi terhadap tugas dan organisasi yang diemban.</span>
+                                <span class="lang-en">Highly committed to tasks and the organizations I serve.</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex items-start space-x-4">
+                        <div class="p-3 rounded-xl bg-blue-500/10 text-blue-500 flex-shrink-0">
+                            <i class="fa-solid fa-users text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white">
+                                <span class="lang-id">Komunikasi & Kerja Tim</span>
+                                <span class="lang-en">Communication & Teamwork</span>
+                            </h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                <span class="lang-id">Berpengalaman memimpin divisi humas dan berkolaborasi secara luas.</span>
+                                <span class="lang-en">Experienced in leading the public relations division and collaborating widely.</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-16 md:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">
+                    <span class="lang-id">Kemampuan Utama</span>
+                    <span class="lang-en">Key Skills</span>
+                </h2>
+                <p class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                    <span class="lang-id">Keahlian & Kemampuan Diri</span>
+                    <span class="lang-en">Core Expertise & Abilities</span>
+                </p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+                    <span class="lang-id">Kombinasi antara keahlian teknis pendukung dan soft skills yang kuat.</span>
+                    <span class="lang-en">A combination of supporting technical expertise and strong soft skills.</span>
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Skill Card 1: Desain Canva -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300">
+                            <span class="lang-id">Desain Grafis</span>
+                            <span class="lang-en">Graphic Design</span>
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                        <span class="lang-id">Desain Canva</span>
+                        <span class="lang-en">Canva Design</span>
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                        <span class="lang-id">Membuat desain sederhana, poster, dan materi presentasi visual yang menarik.</span>
+                        <span class="lang-en">Creating simple designs, posters, and visually appealing presentation materials.</span>
+                    </p>
+                </div>
+
+                <!-- Skill Card 2: Public Speaking -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-bullhorn"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
+                            <span class="lang-id">Komunikasi</span>
+                            <span class="lang-en">Communication</span>
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                        <span class="lang-id">Public Speaking & Komunikasi</span>
+                        <span class="lang-en">Public Speaking & Communication</span>
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                        <span class="lang-id">Penyampaian informasi yang jelas di depan umum dan menjalin relasi publik.</span>
+                        <span class="lang-en">Delivering clear information in public and building public relations.</span>
+                    </p>
+                </div>
+
+                <!-- Skill Card 3: Microsoft Office -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-file-excel"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300">
+                            <span class="lang-id">Administrasi</span>
+                            <span class="lang-en">Administration</span>
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Microsoft Office</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                        <span class="lang-id">Pengolahan dokumen (Word), data & laporan (Excel), serta slide (PowerPoint).</span>
+                        <span class="lang-en">Processing documents (Word), data & reports (Excel), and slides (PowerPoint).</span>
+                    </p>
+                </div>
+
+                <!-- Skill Card 4: Kolaborasi Tim -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300">
+                            <span class="lang-id">Organisasi</span>
+                            <span class="lang-en">Organization</span>
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                        <span class="lang-id">Kolaborasi Tim</span>
+                        <span class="lang-en">Team Collaboration</span>
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                        <span class="lang-id">Kemampuan bekerjasama lintas divisi secara harmonis dan produktif.</span>
+                        <span class="lang-en">Ability to work across divisions harmoniously and productively.</span>
+                    </p>
+                </div>
+
+                <!-- Skill Card 5: Kreatif & Inovatif -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300">
+                            <span class="lang-id">Pola Pikir</span>
+                            <span class="lang-en">Mindset</span>
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                        <span class="lang-id">Kreatif & Inovatif</span>
+                        <span class="lang-en">Creative & Innovative</span>
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                        <span class="lang-id">Antusias mencari pendekatan segar dalam menangani setiap tugas.</span>
+                        <span class="lang-en">Enthusiastic about finding fresh approaches to handle every task.</span>
+                    </p>
+                </div>
+
+                <!-- Skill Card 6: Bertanggung Jawab & Disiplin -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">
+                            <span class="lang-id">Integritas</span>
+                            <span class="lang-en">Integrity</span>
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                        <span class="lang-id">Bertanggung Jawab & Disiplin</span>
+                        <span class="lang-en">Responsible & Disciplined</span>
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                        <span class="lang-id">Menjaga ketepatan waktu, kejujuran, dan kualitas hasil kerja.</span>
+                        <span class="lang-en">Maintaining punctuality, honesty, and quality of work.</span>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-16 md:py-24 bg-slate-100/70 dark:bg-slate-800/30 border-y border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">
+                    <span class="lang-id">Pengalaman</span>
+                    <span class="lang-en">Experience</span>
+                </h2>
+                <p class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                    <span class="lang-id">Pengalaman Organisasi & Kepemimpinan</span>
+                    <span class="lang-en">Organizational & Leadership Experience</span>
+                </p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+                    <span class="lang-id">Rekam jejak keaktifan dalam organisasi kemahasiswaan dan kegiatan kampus.</span>
+                    <span class="lang-en">Track record of active participation in student organizations and campus activities.</span>
+                </p>
+            </div>
+
+            <!-- Timeline Container -->
+            <div class="relative max-w-3xl mx-auto">
+                <!-- Vertical Line -->
+                <div class="absolute left-4 sm:left-1/2 top-0 bottom-0 w-0.5 bg-slate-300 dark:bg-slate-700 -translate-x-1/2"></div>
+
+                <!-- Timeline Item 1 -->
+                <div class="relative mb-8 sm:mb-10 group">
+                    <div class="flex flex-col sm:flex-row items-start">
+                        <!-- Icon Dot -->
+                        <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold shadow-md z-10 ring-4 ring-slate-100 dark:ring-slate-900">
+                            <i class="fa-solid fa-bullhorn"></i>
+                        </div>
+                        
+                        <!-- Content Box -->
+                        <div class="ml-10 sm:ml-0 sm:w-1/2 sm:pr-8 sm:text-right">
+                            <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">HMSI ITG</span>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-2">
+                                    <span class="lang-id">Ketua Divisi Humas</span>
+                                    <span class="lang-en">Head of Public Relations Division</span>
+                                </h3>
+                                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3">
+                                    <span class="lang-id">Himpunan Mahasiswa Sistem Informasi</span>
+                                    <span class="lang-en">Information Systems Student Association</span>
+                                </p>
+                                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    <span class="lang-id">Memimpin divisi hubungan masyarakat, mengelola komunikasi internal & eksternal, menyampaikan publikasi program kerja, serta menjalin kerja sama antar-lembaga kemahasiswaan.</span>
+                                    <span class="lang-en">Leading the public relations division, managing internal & external communication, publishing work program updates, and building collaborations between student organizations.</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative mb-8 sm:mb-10 group">
+                    <div class="flex flex-col sm:flex-row items-start">
+                        <!-- Icon Dot -->
+                        <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold shadow-md z-10 ring-4 ring-slate-100 dark:ring-slate-900">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                        
+                        <!-- Content Box (Right aligned on desktop) -->
+                        <div class="ml-10 sm:ml-auto sm:w-1/2 sm:pl-8">
+                            <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">BEM ITG</span>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-2">
+                                    <span class="lang-id">Bendahara</span>
+                                    <span class="lang-en">Treasurer</span>
+                                </h3>
+                                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3">
+                                    <span class="lang-id">Badan Eksekutif Mahasiswa Institut Teknologi Garut</span>
+                                    <span class="lang-en">Student Executive Board of Institut Teknologi Garut</span>
+                                </p>
+                                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    <span class="lang-id">Bertanggung jawab atas pengelolaan anggaran, pencatatan transaksi keuangan, penyusunan laporan keuangan organisasi, serta memastikan transparansi dana kegiatan.</span>
+                                    <span class="lang-en">Responsible for budget management, recording financial transactions, compiling organization financial reports, and ensuring funding transparency for events.</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="relative mb-8 sm:mb-10 group">
+                    <div class="flex flex-col sm:flex-row items-start">
+                        <!-- Icon Dot -->
+                        <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-purple-600 text-white flex items-center justify-center text-xs font-bold shadow-md z-10 ring-4 ring-slate-100 dark:ring-slate-900">
+                            <i class="fa-solid fa-masks-theater"></i>
+                        </div>
+                        
+                        <!-- Content Box -->
+                        <div class="ml-10 sm:ml-0 sm:w-1/2 sm:pr-8 sm:text-right">
+                            <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">UKM ITG</span>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-2">
+                                    <span class="lang-id">Anggota UKM Seni Budaya</span>
+                                    <span class="lang-en">Arts & Culture Club Member</span>
+                                </h3>
+                                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3">
+                                    <span class="lang-id">Unit Kegiatan Mahasiswa Seni Budaya ITG</span>
+                                    <span class="lang-en">Arts & Culture Student Activity Unit of ITG</span>
+                                </p>
+                                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    <span class="lang-id">Aktif berpartisipasi dalam pementasan, pelestarian karya seni, serta pengerjaan event kebudayaan di lingkungan kampus.</span>
+                                    <span class="lang-en">Actively participating in performances, art preservation, and managing cultural events within the campus environment.</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="relative mb-8 sm:mb-10 group">
+                    <div class="flex flex-col sm:flex-row items-start">
+                        <!-- Icon Dot -->
+                        <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs font-bold shadow-md z-10 ring-4 ring-slate-100 dark:ring-slate-900">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        
+                        <!-- Content Box -->
+                        <div class="ml-10 sm:ml-auto sm:w-1/2 sm:pl-8">
+                            <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">KSR ITG</span>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-2">
+                                    <span class="lang-id">Anggota Korps Sukarela (KSR)</span>
+                                    <span class="lang-en">Voluntary Corps Member (KSR)</span>
+                                </h3>
+                                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3">
+                                    <span class="lang-id">KSR Institut Teknologi Garut</span>
+                                    <span class="lang-en">ITG Voluntary Corps (KSR ITG)</span>
+                                </p>
+                                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    <span class="lang-id">Berperan dalam kegiatan kemanusiaan, pertolongan pertama, donor darah, dan aksi kesiapsiagaan kepemudaan.</span>
+                                    <span class="lang-en">Playing a role in humanitarian activities, first aid, blood donation, and youth emergency preparedness.</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 5 -->
+                <div class="relative group">
+                    <div class="flex flex-col sm:flex-row items-start">
+                        <!-- Icon Dot -->
+                        <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-amber-600 text-white flex items-center justify-center text-xs font-bold shadow-md z-10 ring-4 ring-slate-100 dark:ring-slate-900">
+                            <i class="fa-solid fa-campground"></i>
+                        </div>
+                        
+                        <!-- Content Box -->
+                        <div class="ml-10 sm:ml-0 sm:w-1/2 sm:pr-8 sm:text-right">
+                            <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">
+                                    <span class="lang-id">Kepanduan</span>
+                                    <span class="lang-en">Scouting</span>
+                                </span>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-2">
+                                    <span class="lang-id">Pramuka</span>
+                                    <span class="lang-en">Scout</span>
+                                </h3>
+                                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3">
+                                    <span class="lang-id">Pengalaman Kepanduan & Kedisiplinan</span>
+                                    <span class="lang-en">Scouting & Discipline Experience</span>
+                                </p>
+                                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    <span class="lang-id">Membentuk karakter kepemimpinan, kemandirian, kedisiplinan tinggi, serta kerjasama antar anggota regu.</span>
+                                    <span class="lang-en">Shaping leadership character, independence, high discipline, and cooperation among squad members.</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-16 md:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">
+                    <span class="lang-id">Riwayat Belajar</span>
+                    <span class="lang-en">Education History</span>
+                </h2>
+                <p class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                    <span class="lang-id">Pendidikan Resmi</span>
+                    <span class="lang-en">Formal Education</span>
+                </p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+                    <span class="lang-id">Latar belakang pendidikan dari jenjang awal hingga tingkat perguruan tinggi.</span>
+                    <span class="lang-en">Educational background from primary school to higher education.</span>
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Education Card 1 (College) -->
+                <div class="p-6 rounded-2xl bg-gradient-to-b from-emerald-50/50 to-white dark:from-slate-800 dark:to-slate-800/60 border-2 border-emerald-500/30 dark:border-emerald-500/30 shadow-md relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-emerald-600 text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl uppercase">
+                        <span class="lang-id">Sedang Berjalan</span>
+                        <span class="lang-en">Ongoing</span>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl mb-4 shadow-md shadow-emerald-600/20">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                        <span class="lang-id">Semester 6 (Aktif)</span>
+                        <span class="lang-en">6th Semester (Active)</span>
+                    </span>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Institut Teknologi Garut</h3>
+                    <p class="text-sm font-medium text-slate-600 dark:text-slate-300">
+                        <span class="lang-id">S1 Sistem Informasi</span>
+                        <span class="lang-en">Bachelor of Information Systems</span>
+                    </p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 leading-relaxed">
+                        <span class="lang-id">Fokus pada analisis sistem, tata kelola teknologi informasi, manajemen basis data, serta pengembangan solusi digital.</span>
+                        <span class="lang-en">Focusing on systems analysis, IT governance, database management, and digital solution development.</span>
+                    </p>
+                </div>
+
+                <!-- Education Card 2 (High School) -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-school"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400">2021 – 2023</span>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">SMA Negeri 11 Garut</h3>
+                    <p class="text-sm font-medium text-slate-600 dark:text-slate-300">
+                        <span class="lang-id">Sekolah Menengah Atas</span>
+                        <span class="lang-en">Senior High School</span>
+                    </p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 leading-relaxed">
+                        <span class="lang-id">Menyelesaikan pendidikan tingkat menengah atas dengan aktif mengikuti kegiatan organisasi kesiswaan.</span>
+                        <span class="lang-en">Completed senior high school education while actively participating in student organizations.</span>
+                    </p>
+                </div>
+
+                <!-- Education Card 3 (Junior High) -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400">2019 – 2021</span>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">MTs Negeri 1 Garut</h3>
+                    <p class="text-sm font-medium text-slate-600 dark:text-slate-300">
+                        <span class="lang-id">Madrasah Tsanawiyah</span>
+                        <span class="lang-en">Junior High School</span>
+                    </p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 leading-relaxed">
+                        <span class="lang-id">Membangun landasan akademik dasar, pendidikan karakter, dan partisipasi aktif kepanduan.</span>
+                        <span class="lang-en">Built basic academic foundation, character education, and active scouting participation.</span>
+                    </p>
+                </div>
+
+                <!-- Education Card 4 (Elementary) -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400">2014 – 2019</span>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">SDN Paminggir 6</h3>
+                    <p class="text-sm font-medium text-slate-600 dark:text-slate-300">
+                        <span class="lang-id">Sekolah Dasar</span>
+                        <span class="lang-en">Elementary School</span>
+                    </p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 leading-relaxed">
+                        <span class="lang-id">Menyelesaikan jenjang pendidikan dasar dengan baik.</span>
+                        <span class="lang-en">Completed elementary school education with good standing.</span>
+                    </p>
+                </div>
+
+                <!-- Education Card 5 (Kindergarten) -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-shapes"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400">2013 – 2014</span>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">TK Pertiwi</h3>
+                    <p class="text-sm font-medium text-slate-600 dark:text-slate-300">
+                        <span class="lang-id">Taman Kanak-Kanak</span>
+                        <span class="lang-en">Kindergarten</span>
+                    </p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 leading-relaxed">
+                        <span class="lang-id">Pendidikan usia dini dasar sosial dan kreativitas.</span>
+                        <span class="lang-en">Early childhood education focusing on basic social and creative skills.</span>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects & Achievements Section -->
+    <section id="projects" class="py-16 md:py-24 bg-slate-100/70 dark:bg-slate-800/30 border-y border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">
+                    <span class="lang-id">Portfolio Kegiatan</span>
+                    <span class="lang-en">Activity Portfolio</span>
+                </h2>
+                <p class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                    <span class="lang-id">Proyek & Program Keorganisasian</span>
+                    <span class="lang-en">Projects & Organizational Programs</span>
+                </p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+                    <span class="lang-id">Berikut adalah sorotan aktivitas, tanggung jawab, serta proyek perkuliahan/organisasi yang telah saya laksanakan.</span>
+                    <span class="lang-en">Here are highlights of the activities, responsibilities, and course/organizational projects I have carried out.</span>
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Project Item 1 -->
+                <div class="rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm hover:shadow-lg transition-all group flex flex-col justify-between">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+                                <span class="lang-id">Humas & Pubdok</span>
+                                <span class="lang-en">PR & Documentation</span>
+                            </span>
+                            <i class="fa-solid fa-bullhorn text-slate-400"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                            <span class="lang-id">Program Hubungan Masyarakat HMSI</span>
+                            <span class="lang-en">HMSI Public Relations Program</span>
+                        </h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                            <span class="lang-id">Mengoordinasikan publikasi informasi kegiatan kemahasiswaan Sistem Informasi ITG, memimpin publikasi Canva, serta menjembatani komunikasi antardivisi dan pihak luar.</span>
+                            <span class="lang-en">Cordinated the publication of information for ITG Information Systems student activities, led Canva designs, and bridged communication between divisions and external parties.</span>
+                        </p>
+                    </div>
+                    <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-100 dark:border-slate-700/50 flex items-center justify-between text-xs text-slate-500">
+                        <span><i class="fa-regular fa-building mr-1"></i> HMSI ITG</span>
+                        <span class="font-semibold text-emerald-600 dark:text-emerald-400">
+                            <span class="lang-id">Keahlian: Canva & Comms</span>
+                            <span class="lang-en">Skills: Canva & Comms</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Project Item 2 -->
+                <div class="rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm hover:shadow-lg transition-all group flex flex-col justify-between">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">
+                                <span class="lang-id">Manajemen Keuangan</span>
+                                <span class="lang-en">Financial Management</span>
+                            </span>
+                            <i class="fa-solid fa-calculator text-slate-400"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                            <span class="lang-id">Pengelolaan Anggaran BEM ITG</span>
+                            <span class="lang-en">BEM ITG Budget Management</span>
+                        </h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                            <span class="lang-id">Mengoperasikan Microsoft Excel untuk penyusunan laporan kas masuk & keluar, rekapitulasi dana program kerja, serta transparansi laporan keuangan BEM.</span>
+                            <span class="lang-en">Utilized Microsoft Excel to prepare cash flow reports, recap budget usage for work programs, and ensure financial statement transparency for the BEM.</span>
+                        </p>
+                    </div>
+                    <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-100 dark:border-slate-700/50 flex items-center justify-between text-xs text-slate-500">
+                        <span><i class="fa-regular fa-folder mr-1"></i> BEM ITG</span>
+                        <span class="font-semibold text-blue-600 dark:text-blue-400">
+                            <span class="lang-id">Keahlian: MS Excel</span>
+                            <span class="lang-en">Skills: MS Excel</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Project Item 3 (Editable Placeholder for Tugas Kuliah / Sistem Informasi) -->
+                <div class="rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm hover:shadow-lg transition-all group flex flex-col justify-between">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">
+                                <span class="lang-id">Tugas Kuliah Sistem Informasi</span>
+                                <span class="lang-en">Information Systems Course Project</span>
+                            </span>
+                            <i class="fa-solid fa-laptop-code text-slate-400"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+                            <span class="lang-id">[Placeholder] Proyek Analisis Sistem Informasi</span>
+                            <span class="lang-en">[Placeholder] Information Systems Analysis Project</span>
+                        </h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                            <span class="lang-id">(Anda dapat mengganti teks ini nanti dengan judul tugas perkuliahan, makalah, atau perancangan sistem informasi yang sedang/telah Anda kerjakan).</span>
+                            <span class="lang-en">(You can replace this text later with your course projects, papers, or systems analysis designs that you have completed or are currently working on).</span>
+                        </p>
+                    </div>
+                    <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-100 dark:border-slate-700/50 flex items-center justify-between text-xs text-slate-500">
+                        <span><i class="fa-solid fa-graduation-cap mr-1"></i>
+                            <span class="lang-id">Perkuliahan ITG</span>
+                            <span class="lang-en">ITG Coursework</span>
+                        </span>
+                        <span class="font-semibold text-purple-600 dark:text-purple-400">
+                            <span class="lang-id">Semester 6</span>
+                            <span class="lang-en">6th Semester</span>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">
+                    <span class="lang-id">Hubungi Saya</span>
+                    <span class="lang-en">Contact Me</span>
+                </h2>
+                <p class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                    <span class="lang-id">Mari Berdiskusi & Berkolaborasi</span>
+                    <span class="lang-en">Let's Discuss & Collaborate</span>
+                </p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+                    <span class="lang-id">Saya terbuka untuk kesempatan kerja magang, proyek, maupun kolaborasi profesional.</span>
+                    <span class="lang-en">I am open to internship opportunities, projects, or professional collaboration.</span>
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                
+                <!-- WhatsApp Card -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col items-center text-center h-full justify-between">
+                    <div class="flex flex-col items-center w-full">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl mb-3 flex-shrink-0">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                            <span class="lang-id">Telepon / WhatsApp</span>
+                            <span class="lang-en">Phone / WhatsApp</span>
+                        </p>
+                        <p class="text-sm font-bold text-slate-900 dark:text-white break-all">+62 821-2938-9311</p>
+                    </div>
+                    <button onclick="copyToClipboard('+6282129389311', 'WhatsApp')" class="w-full mt-4 py-2 px-3 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-slate-200 transition-colors flex items-center justify-center space-x-1.5" data-title-id="Salin Nomor" data-title-en="Copy Number" title="Salin Nomor">
+                        <i class="fa-regular fa-copy"></i>
+                        <span class="lang-id">Salin Nomor</span>
+                        <span class="lang-en">Copy Number</span>
+                    </button>
+                </div>
+
+                <!-- Email Card -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col items-center text-center h-full justify-between">
+                    <div class="flex flex-col items-center w-full">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl mb-3 flex-shrink-0">
+                            <i class="fa-regular fa-envelope text-2xl"></i>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                            <span class="lang-id">Email Utama</span>
+                            <span class="lang-en">Primary Email</span>
+                        </p>
+                        <p class="text-sm font-bold text-slate-900 dark:text-white break-all">wdrhy22@gmail.com</p>
+                    </div>
+                    <button onclick="copyToClipboard('wdrhy22@gmail.com', 'Email')" class="w-full mt-4 py-2 px-3 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-slate-200 transition-colors flex items-center justify-center space-x-1.5" data-title-id="Salin Email" data-title-en="Copy Email" title="Salin Email">
+                        <i class="fa-regular fa-copy"></i>
+                        <span class="lang-id">Salin Email</span>
+                        <span class="lang-en">Copy Email</span>
+                    </button>
+                </div>
+
+                <!-- Instagram Card -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col items-center text-center h-full justify-between">
+                    <div class="flex flex-col items-center w-full">
+                        <div class="w-12 h-12 rounded-xl bg-pink-500/10 text-pink-600 dark:text-pink-400 flex items-center justify-center text-xl mb-3 flex-shrink-0">
+                            <i class="fa-brands fa-instagram text-2xl"></i>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Instagram</p>
+                        <p class="text-sm font-bold text-slate-900 dark:text-white break-all">@widarhyu__</p>
+                    </div>
+                    <a href="https://www.instagram.com/widarhyu__?igsi=djQ4aXIxazV5dDZp" target="_blank" rel="noopener noreferrer" class="w-full mt-4 py-2 px-3 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-slate-200 transition-colors flex items-center justify-center space-x-1.5" data-title-id="Buka Instagram" data-title-en="Open Instagram" title="Buka Instagram">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        <span class="lang-id">Kunjungi</span>
+                        <span class="lang-en">Visit</span>
+                    </a>
+                </div>
+
+                <!-- LinkedIn Card -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col items-center text-center h-full justify-between">
+                    <div class="flex flex-col items-center w-full">
+                        <div class="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xl mb-3 flex-shrink-0">
+                            <i class="fa-brands fa-linkedin-in text-2xl"></i>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">LinkedIn</p>
+                        <p class="text-sm font-bold text-slate-900 dark:text-white break-all">Wida Rahayu</p>
+                    </div>
+                    <a href="https://www.linkedin.com/in/wida-rahayu-a36a89398?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer" class="w-full mt-4 py-2 px-3 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-700 dark:text-slate-200 transition-colors flex items-center justify-center space-x-1.5" data-title-id="Buka LinkedIn" data-title-en="Open LinkedIn" title="Buka LinkedIn">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        <span class="lang-id">Kunjungi</span>
+                        <span class="lang-en">Visit</span>
+                    </a>
+                </div>
+
+                <!-- Notification Alert Toast -->
+                <div id="toast" class="hidden fixed bottom-5 right-5 p-4 rounded-xl bg-slate-900 text-white dark:bg-emerald-600 text-xs font-medium shadow-lg flex items-center space-x-2 transition-all z-50">
+                    <i class="fa-solid fa-circle-check text-emerald-400 dark:text-white text-base"></i>
+                    <span id="toastMessage">Teks berhasil disalin!</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-slate-900 text-slate-400 border-t border-slate-800 text-xs text-center">
+        <div class="max-w-6xl mx-auto px-4">
+            <p>&copy; 2026 Wida Rahayu. 
+                <span class="lang-id">Portofolio Pribadi - Institut Teknologi Garut.</span>
+                <span class="lang-en">Personal Portfolio - Institut Teknologi Garut.</span>
+            </p>
+            <p class="mt-1 text-slate-500">
+                <span class="lang-id">Dibuat khusus untuk profil profesional, magang, dan karir.</span>
+                <span class="lang-en">Specifically crafted for professional, internship, and career profiles.</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Dark Mode Toggle Logic
+        const themeToggleBtn = document.getElementById('themeToggle');
+        
+        // System preference or saved theme check
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Language Switcher Logic
+        const langToggleBtn = document.getElementById('langToggle');
+        const langLabel = document.getElementById('langLabel');
+        
+        let currentLang = localStorage.getItem('lang') || 'id';
+
+        function updateLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            localStorage.setItem('lang', lang);
+            
+            // Update Toggle Button Label
+            if (langLabel) {
+                langLabel.textContent = lang.toUpperCase();
+            }
+
+            // Update Input Placeholders
+            document.querySelectorAll('[data-placeholder-id]').forEach(el => {
+                const placeholder = lang === 'id' ? el.getAttribute('data-placeholder-id') : el.getAttribute('data-placeholder-en');
+                if (placeholder) el.placeholder = placeholder;
+            });
+
+            // Update Element Titles
+            document.querySelectorAll('[data-title-id]').forEach(el => {
+                const title = lang === 'id' ? el.getAttribute('data-title-id') : el.getAttribute('data-title-en');
+                if (title) el.title = title;
+            });
+        }
+
+        if (langToggleBtn) {
+            langToggleBtn.addEventListener('click', () => {
+                const nextLang = currentLang === 'id' ? 'en' : 'id';
+                updateLanguage(nextLang);
+            });
+        }
+
+        // Initialize Language
+        updateLanguage(currentLang);
+
+        // Mobile Menu Drawer Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Copy to Clipboard Fallback Helper
+        function copyToClipboard(text, label) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            // Show Toast Alert
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            const successMsg = currentLang === 'id'
+                ? `${label} (${text}) berhasil disalin!`
+                : `${label} (${text}) copied successfully!`;
+            toastMessage.textContent = successMsg;
+            toast.classList.remove('hidden');
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+    </script>
+</body>
+</html>
